@@ -37,7 +37,8 @@ In the result type, a property that `partial` types differently becomes a union.
 ```ts
 import { unpartial } from 'unpartial'
 
-const merged: { port: number | string; host: string } = unpartial({ port: 80 }, { port: '8080', host: 'example.com' })
+const given = { port: '8080', host: 'example.com' }
+const merged: { port: number | string; host: string } = unpartial({ port: 80 }, given)
 
 console.log(merged) // => { port: '8080', host: 'example.com' }
 ```
