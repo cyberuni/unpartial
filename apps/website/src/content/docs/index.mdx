@@ -1,0 +1,69 @@
+---
+title: unpartial
+description: Fill in a partial object with default values, with types.
+template: splash
+hero:
+  tagline: Fill in a partial object with your defaults, and get the full type back.
+  actions:
+    - text: API reference
+      link: /unpartial/reference/
+      icon: right-arrow
+    - text: How values merge
+      link: /unpartial/merging/
+      icon: document
+      variant: minimal
+---
+
+## What it does
+
+A function often accepts `Partial<Config>` and needs a whole `Config` inside.
+`unpartial(defaults, given)` returns a new object: the defaults, overridden by the values the caller gave.
+
+```ts
+import { unpartial } from 'unpartial'
+
+interface Config {
+	host: string
+	port: number
+}
+
+const defaults: Config = { host: 'localhost', port: 80 }
+
+function connect(given?: Partial<Config>) {
+	const config: Config = unpartial(defaults, given)
+	return config
+}
+
+console.log(connect()) // => { host: 'localhost', port: 80 }
+console.log(connect({ port: 8080 })) // => { host: 'localhost', port: 8080 }
+console.log(connect({ port: undefined })) // => { host: 'localhost', port: 80 }
+```
+
+## Do you need it?
+
+Object spread covers many cases without a dependency. The difference shows when a caller passes `undefined` or `null`.
+
+```ts
+import { unpartial } from 'unpartial'
+
+const defaults = { port: 80 }
+const given: { port?: number } = { port: undefined }
+
+console.log({ ...defaults, ...given }) // => { port: undefined }
+console.log(unpartial(defaults, given)) // => { port: 80 }
+```
+
+`unpartial` helps when `undefined` and `null` must mean "use the default".
+
+It is the wrong tool when:
+
+- `null` is a meaningful value that must override a default. `unpartial` skips it.
+- You need a deep merge of anything other than plain data. Read [deep merge limits](/unpartial/merging/#deep-merge-limits) first.
+
+## Install
+
+```sh
+npm install unpartial
+```
+
+The package ships ES module and CommonJS builds with type declarations. It has no runtime dependencies and declares Node.js 20 or later.

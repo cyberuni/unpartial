@@ -5,7 +5,9 @@
 		"includes": [
 			"!**/.pnpm-store",
 			"!**/cjs",
+			"!**/.astro",
 			"!**/coverage",
+			"!**/dist",
 			"!**/esm",
 			"!**/node_modules",
 			"!pnpm-lock.yaml",
