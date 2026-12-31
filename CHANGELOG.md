@@ -1,5 +1,12 @@
 # unpartial
 
+## 1.0.9
+
+### Patch Changes
+
+- d8ae6e1: Point the package `homepage` at the new website, https://cyberuni.github.io/unpartial/.
+- aaed85a: Include `CHANGELOG.md` in the published package.
+
 ## 1.0.8
 
 ### Patch Changes
